@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NourishBridge | Ending Food Waste & Hunger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-light: #ECFDF5;
+      --secondary: #F59E0B;
+      --secondary-light: #FEF3C7;
+      --dark: #0F172A;
+      --slate: #475569;
+      --light-bg: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --radius: 12px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+      --transition: all 0.25s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Header */
+    header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--dark);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--border);
+    }
+
+    /* User Profile Menu Button Component */
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.8rem;
+      background-color: var(--primary-light);
+      border: 1px solid var(--primary);
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .user-email-text {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--primary-hover);
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-dropdown {
+      display: none;
+      position: absolute;
+      top: 110%;
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      width: 180px;
+      padding: 0.5rem 0;
+      z-index: 200;
+    }
+
+    .user-dropdown.show {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      color: var(--dark);
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--light-bg);
+      color: #EF4444;
+    }
+
+    /* Dynamic Page Container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2rem 0;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      color: var(--dark);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--slate);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--slate);
+      margin-top: 0.25rem;
+    }
+
+    /* Form Styles */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 650px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .form-header {
+      margin-bottom: 1.75rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .location-btn-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .location-detect-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .location-detect-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Food Listings Grid */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .food-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .food-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-street { background-color: var(--secondary-light); color: #B45309; }
+    .tag-restaurant { background-color: var(--primary-light); color: var(--primary-hover); }
+
+    .food-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .food-details {
+      font-size: 0.9rem;
+      color: var(--slate);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .food-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    /* Vendor Table */
+    .vendor-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-top: 1.5rem;
+    }
+
+    .vendor-table th, .vendor-table td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vendor-table th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="navigateTo('home')">
+        🥗 Nourish<span>Bridge</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link active" onclick="navigateTo('home')" id="nav-home">Home</a></li>
+        <li><a class="nav-link" onclick="navigateTo('claim')" id="nav-claim">Available Surplus</a></li>
+        <li><a class="nav-link" onclick="navigateTo('donate')" id="nav-donate">Donate Surplus</a></li>
+        <li><a class="nav-link" onclick="navigateTo('vendors')" id="nav-vendors">Vendors Directory</a></li>
+        
+        <!-- Auth Dynamic Spot -->
+        <li id="auth-nav-container">
+          <button class="btn btn-primary" onclick="navigateTo('login')" id="nav-login">Sign In / Register</button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">Connecting Surplus Food with Those in Need.</h1>
+          <p class="hero-subtitle">
+            Bridge the gap between street vendors, small eateries, large restaurants, and local shelters to end community hunger and eliminate food waste.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="navigateTo('donate')">Donate Surplus Food</button>
+            <button class="btn btn-outline" onclick="navigateTo('claim')">Find Free Food</button>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80" alt="Community Food Drive" style="width:100%; border-radius:16px; box-shadow: var(--shadow);">
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">12,450+</div>
+          <div class="stat-label">Meals Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">380+</div>
+          <div class="stat-label">Registered Vendors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">95+</div>
+          <div class="stat-label">Partner NGOs & Shelters</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DONATE SURPLUS FOOD -->
+    <section id="donate" class="page">
+      <div class="form-card">
+        <div class="form-header">
+          <h2>List Surplus Food / Waste</h2>
+          <p style="color: var(--slate); font-size: 0.9rem; margin-top: 0.25rem;">
+            Fill in the details below to share edible leftover meals or organic food waste.
+          </p>
+        </div>
+        <form id="donation-form" onsubmit="handleDonationSubmit(event)">
+          <div class="form-group">
+            <label>Vendor / Restaurant Name</label>
+            <input type="text" id="vendorName" class="form-control" placeholder="e.g. Raj Street Food Corner / Grand Plaza Hotel" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vendor Type</label>
+              <select id="vendorType" class="form-control" required>
+                <option value="Street Vendor">Street Food Vendor</option>
+                <option value="Small Eatery">Small Restaurant / Café</option>
+                <option value="Hotel / Commercial">Large Hotel / Banquet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Food Condition</label>
+              <select id="foodCategory" class="form-control" required>
+                <option value="Fresh Surplus Meals">Fresh Surplus Meals (Edible)</option>
+                <option value="Raw Ingredients">Raw Uncooked Ingredients</option>
+                <option value="Organic Waste (Compost)">Organic Waste (Compost/Bio)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Item Description & Quantity</label>
+              <input type="text" id="foodItem" class="form-control" placeholder="e.g. 15 Plates Rice & Curry" required>
+            </div>
+            <div class="form-group">
+              <label>Available Until</label>
+              <input type="time" id="pickupTime" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="location-btn-container">
+              <label style="margin:0;">Pickup Address & Contact Phone</label>
+              <button type="button" class="location-detect-btn" onclick="detectLocation()">
+                📍 Auto-Detect Location
+              </button>
+            </div>
+            <textarea id="pickupAddress" class="form-control" rows="3" placeholder="Enter complete pickup address or click auto-detect above..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Publish Food Listing</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CLAIM / AVAILABLE FOOD -->
+    <section id="claim" class="page">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div>
+          <h2>Available Food & Surplus</h2>
+          <p style="color: var(--slate);">Real-time listings from nearby restaurants, vendors, and caterers.</p>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="food-listings-container">
+        <!-- Sample Listing Card 1 -->
+        <div class="food-card">
+          <div>
+            <span class="tag tag-street">Street Vendor</span>
+            <h3 class="food-title">20 Fresh Veg Samosas & Bread</h3>
+            <p class="food-details"><strong>Source:</strong> Sharma Snacks Corner<br><strong>Condition:</strong> Fresh Prepared Food</p>
+          </div>
+          <div>
+            <p style="font-size:0.85rem; color: var(--slate);">📍 Station Road Market | 📞 +91 98765 43210</p>
+            <div class="food-meta">
+              <span>Expires: 10:30 PM</span>
+              <button class="btn btn-primary" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="alert('Pickup details sent to your registered number!')">Claim Item</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Listing Card 2 -->
+        <div class="food-card">
+          <div>
+            <span class="tag tag-restaurant">Restaurant</span>
+            <h3 class="food-title">15kg Cooked Rice & Dal</h3>
+            <p class="food-details"><strong>Source:</strong> Grand Palace Catering<br><strong>Condition:</strong> Surplus Banquet Meals</p>
+          </div>
+          <div>
+            <p style="font-size:0.85rem; color: var(--slate);">📍 Civil Lines, Block C | 📞 +91 91234 56789</p>
+            <div class="food-meta">
+              <span>Expires: 11:00 PM</span>
+              <button class="btn btn-primary" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="alert('Pickup details sent to your registered number!')">Claim Item</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: VENDORS DIRECTORY -->
+    <section id="vendors" class="page">
+      <h2>Connected Vendor Network</h2>
+      <p style="color: var(--slate); margin-bottom: 1rem;">Active street vendors, cloud kitchens, and restaurants committed to zero food waste.</p>
+
+      <table class="vendor-table">
+        <thead>
+          <tr>
+            <th>Vendor / Business Name</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Donations Count</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="vendor-directory-body">
+          <tr>
+            <td><strong>Gupta Chaat Bhandar</strong></td>
+            <td>Street Vendor</td>
+            <td>Main Chowk</td>
+            <td>42 listings</td>
+            <td><span style="color: var(--primary); font-weight:700;">Active</span></td>
+          </tr>
+          <tr>
+            <td><strong>Royal Family Restaurant</strong></td>
+            <td>Medium Restaurant</td>
+            <td>MG Marg</td>
+            <td>128 listings</td>
+            <td><span style="color: var(--primary); font-weight:700;">Active</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGE 5: LOGIN / REGISTER -->
+    <section id="login" class="page">
+      <div class="form-card" style="max-width: 450px;">
+        <div class="form-header">
+          <h2>Welcome Back</h2>
+          <p style="color: var(--slate); font-size:0.9rem;">Sign in to manage donations or claim surplus food.</p>
+        </div>
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label>Email / Phone Number</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label>I am joining as a:</label>
+            <select class="form-control">
+              <option>Food Donor (Vendor / Restaurant)</option>
+              <option>Food Collector (NGO / Shelter / Volunteer)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">Sign In</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NourishBridge Platform. Together against Food Waste & Hunger.</p>
+  </footer>
+
+  <script>
+    // Global User State
+    let currentUser = null;
+
+    // Navigation Router
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+
+      const activeNav = document.getElementById(`nav-${pageId}`);
+      if (activeNav) {
+        activeNav.classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Login Handler & Navigation Bar State Updates
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('loginEmail').value;
+      currentUser = { email: emailInput };
+
+      updateNavUserHeader();
+      alert('Signed in successfully as ' + emailInput);
+      navigateTo('home');
+    }
+
+    function updateNavUserHeader() {
+      const container = document.getElementById('auth-nav-container');
+
+      if (currentUser) {
+        const initial = currentUser.email.charAt(0).toUpperCase();
+        container.innerHTML = `
+          <div class="user-profile-badge" onclick="toggleUserDropdown(event)">
+            <div class="user-avatar">${initial}</div>
+            <span class="user-email-text">${currentUser.email}</span>
+            <div class="user-dropdown" id="userDropdown">
+              <button class="dropdown-item" onclick="handleLogout()">Sign Out</button>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <button class="btn btn-primary" onclick="navigateTo('login')" id="nav-login">Sign In / Register</button>
+        `;
+      }
+    }
+
+    function toggleUserDropdown(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown) dropdown.classList.toggle('show');
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      updateNavUserHeader();
+      alert('You have signed out.');
+      navigateTo('home');
+    }
+
+    // Auto-detect Location using Browser Geolocation API
+    function detectLocation() {
+      const addressField = document.getElementById('pickupAddress');
+
+      if ("geolocation" in navigator) {
+        addressField.placeholder = "Detecting your location...";
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude.toFixed(4);
+            const lng = position.coords.longitude.toFixed(4);
+            addressField.value = `GPS Location: Lat ${lat}, Lng ${lng} (Auto-detected area)`;
+          },
+          (error) => {
+            alert("Location access denied or unavailable. Please enter your address manually.");
+            addressField.placeholder = "Enter complete pickup address and direct contact number";
+          }
+        );
+      } else {
+        alert("Geolocation is not supported by your browser.");
+      }
+    }
+
+    // Handle Donation Form Submission
+    function handleDonationSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('vendorName').value;
+      const type = document.getElementById('vendorType').value;
+      const category = document.getElementById('foodCategory').value;
+      const item = document.getElementById('foodItem').value;
+      const time = document.getElementById('pickupTime').value;
+      const address = document.getElementById('pickupAddress').value;
+
+      const container = document.getElementById('food-listings-container');
+      const tagClass = type === 'Street Vendor' ? 'tag-street' : 'tag-restaurant';
+
+      const cardHTML = `
+        <div class="food-card">
+          <div>
+            <span class="tag ${tagClass}">${type}</span>
+            <h3 class="food-title">${item}</h3>
+            <p class="food-details"><strong>Source:</strong> ${name}<br><strong>Category:</strong> ${category}</p>
+          </div>
+          <div>
+            <p style="font-size:0.85rem; color: var(--slate);">📍 ${address}</p>
+            <div class="food-meta">
+              <span>Expires: ${time}</span>
+              <button class="btn btn-primary" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="alert('Pickup request submitted!')">Claim Item</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.insertAdjacentHTML('afterbegin', cardHTML);
+
+      const tableBody = document.getElementById('vendor-directory-body');
+      const rowHTML = `
+        <tr>
+          <td><strong>${name}</strong></td>
+          <td>${type}</td>
+          <td>${address.substring(0, 25)}...</td>
+          <td>1 listing</td>
+          <td><span style="color: var(--primary); font-weight:700;">New</span></td>
+        </tr>
+      `;
+      tableBody.insertAdjacentHTML('afterbegin', rowHTML);
+
+      document.getElementById('donation-form').reset();
+      alert('Food listing successfully posted!');
+      navigateTo('claim');
+    }
+
+    // Close user dropdown if clicking outside
+    document.addEventListener('click', () => {
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown) dropdown.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
